@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Specialties &amp; Health Packages | Laxmi Hospitals</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="auth.js"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#959ca4",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary": "#ffffff",
+                    "outline": "#737780",
+                    "inverse-primary": "#a7c8ff",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "secondary-fixed-dim": "#76d6d5",
+                    "on-secondary-fixed-variant": "#004f4f",
+                    "on-secondary-fixed": "#002020",
+                    "primary": "#001e40",
+                    "tertiary": "#181f25",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-fixed": "#151c22",
+                    "surface-tint": "#3a5f94",
+                    "tertiary-container": "#2d343a",
+                    "on-secondary-container": "#006e6e",
+                    "surface": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#43474f",
+                    "on-tertiary-fixed-variant": "#40484e",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#006a6a",
+                    "primary-container": "#003366",
+                    "on-surface": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#1f477b",
+                    "secondary-fixed": "#93f2f2",
+                    "tertiary-fixed-dim": "#c0c7cf",
+                    "secondary-container": "#90efef",
+                    "on-error-container": "#93000a",
+                    "on-background": "#0b1c30",
+                    "on-primary-fixed": "#001b3c",
+                    "primary-fixed": "#d5e3ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c3c6d1",
+                    "inverse-surface": "#213145",
+                    "surface-container-high": "#dce9ff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#799dd6",
+                    "surface-container-highest": "#d3e4fe",
+                    "background": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#dce3eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Manrope"],
+                    "caption": ["Manrope"],
+                    "title-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 51, 102, 0.08);
+        }
+        .dark .glass-card {
+            background: rgba(0, 30, 64, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .clinical-glow {
+            box-shadow: 0 0 40px rgba(0, 51, 102, 0.05);
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+    <script>
+        // Apply dark mode immediately before document render
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden dark:bg-primary dark:text-inverse-on-surface">
+
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-primary/80 backdrop-blur-md border-b border-white/20 dark:border-primary-container/20 shadow-sm py-4">
+    <div class="flex justify-between items-center px-margin-desktop py-0 max-w-container-max mx-auto">
+        <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28 25C22 30 20 40 22 55C24 65 30 75 35 78C33 70 31 60 32 50C33 40 37 32 42 27C37 25 32 23 28 25Z" fill="#26a69a"/>
+                    <path d="M72 25C78 30 80 40 78 55C76 65 70 75 65 78C67 70 69 60 68 50C67 40 63 32 58 27C63 25 68 23 72 25Z" fill="#26a69a"/>
+                    <path d="M50 15C38 20 30 24 28 25L32 27C35 26 42 23 50 18C58 23 65 26 68 27L72 25C70 24 62 20 50 15Z" fill="#26a69a"/>
+                    <circle cx="43" cy="40" r="7" fill="#ff8a65"/>
+                    <path d="M35 60C35 52 39 48 45 48C47 48 49 49 50 51C46 53 44 57 44 62L44 66C38 66 35 64 35 60Z" fill="#ff8a65"/>
+                    <circle cx="57" cy="43" r="6" fill="#ff8a65"/>
+                    <path d="M65 60C65 53 61 49 55 49C54 49 52 50 51 51C54 53 56 57 56 62L56 66C62 66 65 64 65 60Z" fill="#ff8a65"/>
+                    <circle cx="48" cy="55" r="4.5" fill="#ff8a65"/>
+                    <circle cx="53" cy="58" r="3.5" fill="#ff8a65"/>
+                    <path d="M43 70C43 66 46 63 50 63C51 63 52 64 53 65C50 66 49 68 49 71L49 73C45 73 43 72 43 70Z" fill="#ff8a65"/>
+                    <path d="M57 70C57 67 55 65 52 65C52 65 52 65 51 65C53 66 54 68 54 71L54 73C56 73 57 72 57 70Z" fill="#ff8a65"/>
+                </svg>
+                <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-[#006a6a] dark:text-secondary-fixed">Laxmi <span class="text-[#ff8a65]">Hospitals</span></span>
+            </a>
+        </div>
+        <nav class="hidden md:flex items-center space-x-8">
+            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="doctors.html">Doctors</a>
+            <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary" href="specialties.html">Specialties</a>
+            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="specialties.html#packages">Health Checkups</a>
+            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">International</a>
+            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="javascript:void(0)" onclick="openLocationsModal()">Locations</a>
+            <a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="news.html">News</a>
+        </nav>
+        <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-2">
+                <button class="theme-toggle-btn p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Toggle Dark Mode">
+                    <span class="theme-toggle-icon material-symbols-outlined">dark_mode</span>
+                </button>
+            </div>
+            <!-- Dynamic Authentication Buttons -->
+            <div id="auth-buttons-container" class="flex items-center gap-4"></div>
+        </div>
+        <!-- Mobile Menu Toggle & Actions -->
+        <div class="flex items-center gap-2 md:hidden">
+            <button class="theme-toggle-btn p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Toggle Dark Mode">
+                <span class="theme-toggle-icon material-symbols-outlined">dark_mode</span>
+            </button>
+            <button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" id="mobile-menu-btn" aria-label="Open Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-stretch justify-end">
+    <div class="w-80 max-w-full bg-white dark:bg-primary p-6 flex flex-col gap-6 shadow-2xl animate-slide-in">
+        <div class="flex justify-between items-center">
+            <span class="font-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">Menu</span>
+            <button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full" id="mobile-menu-close" aria-label="Close Menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-4 text-lg">
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="doctors.html">Doctors</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="specialties.html">Specialties</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="specialties.html#packages">Health Checkups</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="#">International</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="javascript:void(0)" onclick="openLocationsModal()">Locations</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="news.html">News</a>
+        </nav>
+        <!-- Dynamic Mobile Authentication Container -->
+        <div class="mt-auto flex flex-col gap-4" id="mobile-auth-container"></div>
+    </div>
+</div>
+
+<main class="pt-24">
+    <!-- Hero Section -->
+    <section class="relative py-20 px-margin-desktop max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+            <div class="space-y-6">
+                <span class="inline-block px-4 py-1 rounded-full bg-surface-container text-secondary dark:bg-primary-container dark:text-secondary-fixed font-label-md">Excellence in Healthcare</span>
+                <h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed leading-tight">World-Class Specialized <br/><span class="text-secondary dark:text-secondary-fixed">Medical Care</span></h1>
+                <p class="text-body-lg font-body-lg text-on-surface-variant dark:text-on-tertiary-container max-w-xl">
+                    Experience advanced clinical precision across 40+ medical departments. Our team of globally recognized experts utilizes cutting-edge technology to ensure the highest standards of patient recovery.
+                </p>
+            </div>
+            <div class="relative h-[400px] rounded-xl overflow-hidden glass-card">
+                <img class="w-full h-full object-cover opacity-90" alt="Robotic Surgery theater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq5bjZ_3fG5fpioaaXuTqO-fURIicZs-Hc3f1bub6ho1x-QvG0ikUe-gZLrqy4pE5t-B_40Tl5o8VTh6m3Fm4rw1BIiUfmu0rzW9MrelBIHiaE4qRPaCHhF4sf08YOIwYyNePmgeC_G2_vtvI6awgkMHq7ySE_Su5zn1vQ_3l9JWDYHlep4IuD-bDXRhlxoXfEcNt6tSQx9VpORjVA17kgfk-RcuDo8WIpTB7XCSLeYtrEID1A8bhL"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Specialties Bento Grid -->
+    <section class="py-16 px-margin-desktop max-w-container-max mx-auto" id="specialties">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div class="max-w-2xl">
+                <h2 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed">Center of Excellence</h2>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mt-2">Pioneering medical breakthroughs and compassionate care across diverse disciplines.</p>
+            </div>
+            <div class="mt-6 md:mt-0 w-full md:w-auto">
+                <div class="relative">
+                    <input id="specialty-search" class="pl-12 pr-6 py-3 rounded-full border border-outline-variant bg-white dark:bg-primary-container dark:text-white dark:border-primary focus:ring-2 focus:ring-secondary focus:border-transparent outline-none w-full md:w-80" placeholder="Search Specialty..." type="text"/>
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="specialties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+            <!-- Specialty Card 1 -->
+            <div onclick="window.location.href='doctors.html?specialty=Cardiology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">favorite</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Cardiology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Advanced heart care including minimally invasive procedures and heart failure management.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Cardiology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 2 -->
+            <div onclick="window.location.href='doctors.html?specialty=Neurology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">neurology</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Neurology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Expert treatment for stroke, epilepsy, and complex neurological disorders using neuro-imaging.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Neurology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 3 -->
+            <div onclick="window.location.href='doctors.html?specialty=Oncology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">biotech</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Oncology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Comprehensive cancer care center specializing in precision medicine and robotic surgeries.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Oncology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 4 -->
+            <div onclick="window.location.href='doctors.html?specialty=Orthopedics'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">orthopedics</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Orthopedics</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Specialized in joint replacements, sports injuries, and complex trauma surgeries.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Orthopedics">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 5 -->
+            <div onclick="window.location.href='doctors.html?specialty=Nephrology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">water_drop</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Nephrology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">High-end dialysis units and kidney transplant programs with 24/7 specialist care.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Nephrology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 6 -->
+            <div onclick="window.location.href='doctors.html?specialty=Gynecology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">female</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Gynaecology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Mother and child care center focusing on high-risk pregnancies and neonatal excellence.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Gynecology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 7 -->
+            <div onclick="window.location.href='doctors.html?specialty=Pulmonology'" class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300 group cursor-pointer">
+                <div class="w-14 h-14 bg-surface-container dark:bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary dark:group-hover:bg-secondary-fixed group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary dark:text-secondary-fixed group-hover:text-white">air</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-semibold">Pulmonology</h3>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Critical care for respiratory ailments and advanced lung transplant therapies.</p>
+                <a class="flex items-center text-secondary dark:text-secondary-fixed font-label-md group-hover:gap-2 transition-all" href="doctors.html?specialty=Pulmonology">Explore Department <span class="material-symbols-outlined ml-1">arrow_forward</span></a>
+            </div>
+            <!-- Specialty Card 8 -->
+            <div class="glass-card p-8 rounded-xl bg-primary-container text-white border-none flex flex-col justify-center items-center text-center dark:bg-primary-fixed-dim/20">
+                <h3 class="font-title-md text-title-md mb-2 font-bold dark:text-primary-fixed">And 30+ More</h3>
+                <p class="text-body-md opacity-85 mb-6 text-surface-container">Our expertise spans across all major medical and surgical specialties.</p>
+                <button onclick="window.location.href='doctors.html'" class="border border-white/30 px-6 py-2 rounded-full font-label-md hover:bg-white hover:text-primary dark:hover:text-primary dark:hover:bg-primary-fixed transition-colors">View All Departments</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Health Packages -->
+    <section class="py-24 bg-surface-container-low dark:bg-primary-container/10" id="packages">
+        <div class="px-margin-desktop max-w-container-max mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed">Preventive Health Checkups</h2>
+                <p class="text-body-lg font-body-lg text-on-surface-variant dark:text-on-tertiary-container mt-4 max-w-2xl mx-auto">Early detection is the key to a healthier life. Choose from our range of expertly curated screening packages.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Package: Executive -->
+                <div class="bg-white dark:bg-primary rounded-2xl shadow-xl p-8 flex flex-col border border-outline-variant dark:border-primary-container relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-secondary text-on-secondary px-4 py-1 font-label-md rounded-bl-xl">Popular</div>
+                    <h4 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-2 font-bold">Executive Checkup</h4>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-primary dark:text-secondary-fixed">₹4,999</span>
+                        <span class="text-on-surface-variant dark:text-on-tertiary-container font-caption">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> 60+ Essential Tests
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Physician Consultation
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Blood &amp; Lipid Profile
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Lung Function Test
+                        </li>
+                    </ul>
+                    <a href="book.html?package=executive" class="w-full bg-primary text-white py-3 rounded-xl font-label-md hover:bg-secondary dark:bg-primary-container dark:hover:bg-secondary text-center block transition-colors">Book Package</a>
+                </div>
+                <!-- Package: Diabetes -->
+                <div class="bg-white dark:bg-primary rounded-2xl shadow-xl p-8 flex flex-col border border-outline-variant dark:border-primary-container">
+                    <h4 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-2 font-bold">Diabetes Wellness</h4>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-primary dark:text-secondary-fixed">₹3,499</span>
+                        <span class="text-on-surface-variant dark:text-on-tertiary-container font-caption">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> HbA1c &amp; Fasting Sugar
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Diabetic Eye Screen
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Kidney Function Profile
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Dietician Counseling
+                        </li>
+                    </ul>
+                    <a href="book.html?package=diabetes" class="w-full bg-primary text-white py-3 rounded-xl font-label-md hover:bg-secondary dark:bg-primary-container dark:hover:bg-secondary text-center block transition-colors">Book Package</a>
+                </div>
+                <!-- Package: Heart -->
+                <div class="bg-white dark:bg-primary rounded-2xl shadow-xl p-8 flex flex-col border border-outline-variant dark:border-primary-container">
+                    <h4 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-2 font-bold">Heart Screen</h4>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-primary dark:text-secondary-fixed">₹6,299</span>
+                        <span class="text-on-surface-variant dark:text-on-tertiary-container font-caption">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> ECG &amp; TMT/2D Echo
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Cardiac Markers
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Cardiology Consult
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Vitamin D &amp; B12
+                        </li>
+                    </ul>
+                    <a href="book.html?package=heart" class="w-full bg-primary text-white py-3 rounded-xl font-label-md hover:bg-secondary dark:bg-primary-container dark:hover:bg-secondary text-center block transition-colors">Book Package</a>
+                </div>
+                <!-- Package: Women's Wellness -->
+                <div class="bg-white dark:bg-primary rounded-2xl shadow-xl p-8 flex flex-col border border-outline-variant dark:border-primary-container">
+                    <h4 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-2 font-bold">Women's Wellness</h4>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-primary dark:text-secondary-fixed">₹5,499</span>
+                        <span class="text-on-surface-variant dark:text-on-tertiary-container font-caption">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Mammography / Ultrasound
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Pap Smear Screening
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Thyroid Profile
+                        </li>
+                        <li class="flex items-start gap-3 text-body-md text-on-surface-variant dark:text-on-tertiary-container">
+                            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">check_circle</span> Gynae Consultation
+                        </li>
+                    </ul>
+                    <a href="book.html?package=womens" class="w-full bg-primary text-white py-3 rounded-xl font-label-md hover:bg-secondary dark:bg-primary-container dark:hover:bg-secondary text-center block transition-colors">Book Package</a>
+                </div>
+            </div>
+            <!-- CTA Banner -->
+            <div class="mt-16 glass-card rounded-3xl p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="mb-0 max-w-2xl text-left">
+                    <h3 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed">Need a Customized Plan?</h3>
+                    <p class="text-body-md text-on-surface-variant dark:text-on-tertiary-container mt-2">Talk to our health experts to tailor a screening package specifically for your medical history.</p>
+                </div>
+                <div class="flex gap-4 w-full lg:w-auto">
+                    <a href="tel:+914045674567" class="bg-secondary text-on-secondary px-8 py-3 rounded-full font-label-md w-full lg:w-auto text-center block hover:opacity-90 transition-all">Contact Health Desk</a>
+                    <a href="#" class="border border-primary text-primary dark:border-primary-fixed dark:text-primary-fixed px-8 py-3 rounded-full font-label-md hover:bg-primary hover:text-white dark:hover:bg-primary-fixed dark:hover:text-primary w-full lg:w-auto text-center block transition-all">Download Brochure</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Stepper (Brief) -->
+    <section class="py-20 px-margin-desktop max-w-container-max mx-auto text-center">
+        <h2 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed mb-12">Seamless Booking Process</h2>
+        <div class="flex flex-col md:flex-row justify-center items-center space-y-12 md:space-y-0 md:space-x-12">
+            <div class="relative flex flex-col items-center max-w-[200px]">
+                <div class="w-16 h-16 rounded-full bg-primary dark:bg-primary-fixed text-white dark:text-primary flex items-center justify-center font-bold text-xl mb-4 shadow-lg ring-8 ring-primary-fixed/50">01</div>
+                <p class="font-label-md text-primary dark:text-primary-fixed">Select Package</p>
+            </div>
+            <div class="hidden md:block w-24 h-[2px] bg-outline-variant"></div>
+            <div class="relative flex flex-col items-center max-w-[200px]">
+                <div class="w-16 h-16 rounded-full bg-white dark:bg-primary border-2 border-primary dark:border-primary-fixed text-primary dark:text-primary-fixed flex items-center justify-center font-bold text-xl mb-4">02</div>
+                <p class="font-label-md text-primary dark:text-primary-fixed">Pick Date &amp; Time</p>
+            </div>
+            <div class="hidden md:block w-24 h-[2px] bg-outline-variant"></div>
+            <div class="relative flex flex-col items-center max-w-[200px]">
+                <div class="w-16 h-16 rounded-full bg-white dark:bg-primary border-2 border-primary dark:border-primary-fixed text-primary dark:text-primary-fixed flex items-center justify-center font-bold text-xl mb-4">03</div>
+                <p class="font-label-md text-primary dark:text-primary-fixed">Secure Payment</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full mt-16 bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+        <div class="space-y-6">
+            <div class="font-headline-lg text-headline-lg text-white">Laxmi Hospitals</div>
+            <p class="font-body-md text-body-md text-on-tertiary-container">Dedicated to providing world-class tertiary healthcare with human touch and medical excellence.</p>
+            <div class="flex space-x-4">
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Web">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Share">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Chat">
+                    <span class="material-symbols-outlined text-sm">chat</span>
+                </a>
+            </div>
+        </div>
+        <div>
+            <h5 class="text-white font-title-md mb-6">Quick Links</h5>
+            <ul class="space-y-4">
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="index.html">Home</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html">Find a Doctor</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="book.html">Book Appointment</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="specialties.html#packages">Health Checkups</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5 class="text-white font-title-md mb-6">Departments</h5>
+            <ul class="space-y-4">
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Cardiology">Cardiology</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Neurology">Neurosciences</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Orthopedics">Orthopaedics</a></li>
+                <li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Oncology">Critical Care</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5 class="text-white font-title-md mb-6">Contact Us</h5>
+            <p class="font-body-md text-body-md text-on-tertiary-container">
+                Laxmi Hospitals<br/>
+                Somajiguda, Hyderabad<br/>
+                Telangana - 500082<br/>
+                <br/>
+                Email: info@laxmihospitals.com<br/>
+                Emergency: +91 40 4567 4567
+            </p>
+        </div>
+    </div>
+    <div class="border-t border-white/10 px-margin-desktop py-6 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center text-on-tertiary-container font-caption">
+        <p>© 2024 Laxmi Hospitals. All rights reserved.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+            <a class="hover:text-white" href="#">Privacy Policy</a>
+            <a class="hover:text-white" href="#">Terms of Service</a>
+            <a class="hover:text-white" href="#">Sitemap</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Theme Toggle Logic
+    const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
+    const themeToggleIcons = document.querySelectorAll('.theme-toggle-icon');
+
+    function updateThemeToggleUI(isDark) {
+        themeToggleIcons.forEach(icon => {
+            icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+    }
+
+    // Initialize UI theme icon
+    updateThemeToggleUI(document.documentElement.classList.contains('dark'));
+
+    themeToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleUI(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleUI(true);
+            }
+        });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+
+    if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuDrawer.classList.remove('hidden');
+            mobileMenuDrawer.classList.add('flex');
+        });
+    }
+    if (mobileMenuClose && mobileMenuDrawer) {
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenuDrawer.classList.add('hidden');
+            mobileMenuDrawer.classList.remove('flex');
+        });
+    }
+
+    // Micro-interactions and effects
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.glass-card');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            observer.observe(card);
+        });
+
+        // Search Input Functionality
+        const specialtySearch = document.getElementById('specialty-search');
+        const specialtyCards = document.querySelectorAll('#specialties-grid > div:not(:last-child)'); // Exclude the "And 30+ More" card
+
+        if (specialtySearch) {
+            specialtySearch.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                specialtyCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const desc = card.querySelector('p').textContent.toLowerCase();
+                    if (title.includes(query) || desc.includes(query)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // Focus animations
+            specialtySearch.addEventListener('focus', () => {
+                specialtySearch.classList.add('w-96');
+                specialtySearch.classList.remove('w-80');
+            });
+            specialtySearch.addEventListener('blur', () => {
+                specialtySearch.classList.remove('w-96');
+                specialtySearch.classList.add('w-80');
+            });
+        }
+    });
+
+    // Locations Modal Logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const locationsModal = document.getElementById('locations-modal');
+        if (locationsModal) {
+            locationsModal.addEventListener('click', (e) => {
+                if (e.target === locationsModal) {
+                    closeLocationsModal();
+                }
+            });
+        }
+    });
+
+    function openLocationsModal() {
+        const locationsModal = document.getElementById('locations-modal');
+        const locationsModalContent = document.getElementById('locations-modal-content');
+        if (locationsModal && locationsModalContent) {
+            const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+            if (mobileMenuDrawer) {
+                mobileMenuDrawer.classList.add('hidden');
+                mobileMenuDrawer.classList.remove('flex');
+            }
+            locationsModal.classList.remove('hidden');
+            locationsModal.classList.add('flex');
+            setTimeout(() => {
+                locationsModalContent.classList.remove('scale-95', 'opacity-0');
+                locationsModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+    }
+
+    function closeLocationsModal() {
+        const locationsModal = document.getElementById('locations-modal');
+        const locationsModalContent = document.getElementById('locations-modal-content');
+        if (locationsModal && locationsModalContent) {
+            locationsModalContent.classList.remove('scale-100', 'opacity-100');
+            locationsModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                locationsModal.classList.remove('flex');
+                locationsModal.classList.add('hidden');
+            }, 300);
+        }
+    }
+</script>
+
+<!-- Locations Map Modal -->
+<div id="locations-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="glass-panel w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-primary-container/20 flex flex-col md:flex-row bg-white/95 dark:bg-primary/95 text-on-surface dark:text-inverse-on-surface transform transition-transform duration-300 scale-95 opacity-0" id="locations-modal-content">
+        <!-- Map Iframe Container -->
+        <div class="w-full md:w-3/5 h-64 md:h-[450px] relative">
+            <iframe class="w-full h-full border-none" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8272225608775!2d78.45520937593674!3d17.420077301880497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973a0e10b135%3A0xe5e13d520e5c8!2sSomajiguda%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <!-- Contact / Info details -->
+        <div class="w-full md:w-2/5 p-8 flex flex-col justify-between relative">
+            <button onclick="closeLocationsModal()" class="absolute top-4 right-4 p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Close Modal">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div>
+                <span class="bg-secondary/10 dark:bg-secondary-fixed/20 text-secondary dark:text-secondary-fixed px-3 py-1 rounded-full text-caption font-bold inline-flex items-center gap-1 mb-4">
+                    <span class="material-symbols-outlined text-sm">location_on</span> HEADQUARTERS
+                </span>
+                <h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed mb-4">Laxmi Hospitals</h3>
+                <p class="font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6 leading-relaxed">
+                    Raj Bhavan Road, Somajiguda, Hyderabad, Telangana 500082
+                </p>
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">phone</span>
+                        <a href="tel:+914045674567" class="hover:text-secondary font-label-md transition-colors">+91 40 4567 4567</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">mail</span>
+                        <a href="mailto:info@laxmihospitals.com" class="hover:text-secondary font-label-md transition-colors">info@laxmihospitals.com</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">schedule</span>
+                        <span class="font-body-md">Open 24/7 (Emergency Services)</span>
+                    </div>
+                </div>
+            </div>
+            <a href="https://maps.google.com/?q=Laxmi+Hospitals+Somajiguda+Hyderabad" target="_blank" class="w-full bg-secondary text-on-secondary py-3 rounded-xl font-label-md text-center block hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">directions</span>
+                Get Directions
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

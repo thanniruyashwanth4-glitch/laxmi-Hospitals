@@ -1,0 +1,9 @@
+# System and temporary directories
+.gemini/
+node_modules/
+.system_generated/
+.tempmediaStorage/
+
+# Zip files and logs
+*.zip
+*.log

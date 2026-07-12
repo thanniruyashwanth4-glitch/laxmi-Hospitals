@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Laxmi Hospitals | News & Health Articles</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="auth.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#959ca4",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#737780",
+                        "inverse-primary": "#a7c8ff",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "on-secondary-fixed": "#002020",
+                        "primary": "#001e40",
+                        "tertiary": "#181f25",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed": "#151c22",
+                        "surface-tint": "#3a5f94",
+                        "tertiary-container": "#2d343a",
+                        "on-secondary-container": "#006e6e",
+                        "surface": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#43474f",
+                        "on-tertiary-fixed-variant": "#40484e",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#006a6a",
+                        "primary-container": "#003366",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "secondary-fixed": "#93f2f2",
+                        "tertiary-fixed-dim": "#c0c7cf",
+                        "secondary-container": "#90efef",
+                        "on-error-container": "#93000a",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed": "#001b3c",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c3c6d1",
+                        "inverse-surface": "#213145",
+                        "surface-container-high": "#dce9ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#799dd6",
+                        "surface-container-highest": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#dce3eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "title-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 51, 102, 0.08);
+        }
+        .dark .glass-panel {
+            background: rgba(0, 30, 64, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .clinical-glow {
+            box-shadow: 0 0 50px rgba(0, 106, 106, 0.1);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden dark:bg-primary dark:text-inverse-on-surface">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-primary/80 backdrop-blur-md shadow-sm border-b border-white/20 dark:border-primary-container/20 transition-all duration-300 py-4">
+    <div class="flex justify-between items-center px-margin-desktop py-0 max-w-container-max mx-auto">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28 25C22 30 20 40 22 55C24 65 30 75 35 78C33 70 31 60 32 50C33 40 37 32 42 27C37 25 32 23 28 25Z" fill="#26a69a"/>
+                    <path d="M72 25C78 30 80 40 78 55C76 65 70 75 65 78C67 70 69 60 68 50C67 40 63 32 58 27C63 25 68 23 72 25Z" fill="#26a69a"/>
+                    <path d="M50 15C38 20 30 24 28 25L32 27C35 26 42 23 50 18C58 23 65 26 68 27L72 25C70 24 62 20 50 15Z" fill="#26a69a"/>
+                    <circle cx="43" cy="40" r="7" fill="#ff8a65"/>
+                    <path d="M35 60C35 52 39 48 45 48C47 48 49 49 50 51C46 53 44 57 44 62L44 66C38 66 35 64 35 60Z" fill="#ff8a65"/>
+                    <circle cx="57" cy="43" r="6" fill="#ff8a65"/>
+                    <path d="M65 60C65 53 61 49 55 49C54 49 52 50 51 51C54 53 56 57 56 62L56 66C62 66 65 64 65 60Z" fill="#ff8a65"/>
+                    <circle cx="48" cy="55" r="4.5" fill="#ff8a65"/>
+                    <circle cx="53" cy="58" r="3.5" fill="#ff8a65"/>
+                    <path d="M43 70C43 66 46 63 50 63C51 63 52 64 53 65C50 66 49 68 49 71L49 73C45 73 43 72 43 70Z" fill="#ff8a65"/>
+                    <path d="M57 70C57 67 55 65 52 65C52 65 52 65 51 65C53 66 54 68 54 71L54 73C56 73 57 72 57 70Z" fill="#ff8a65"/>
+                </svg>
+                <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-[#006a6a] dark:text-secondary-fixed">Laxmi <span class="text-[#ff8a65]">Hospitals</span></span>
+            </a>
+        </div>
+        
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary dark:text-on-tertiary-container dark:hover:text-secondary-fixed transition-colors" href="doctors.html">Doctors</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary dark:text-on-tertiary-container dark:hover:text-secondary-fixed transition-colors" href="specialties.html">Specialties</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary dark:text-on-tertiary-container dark:hover:text-secondary-fixed transition-colors" href="specialties.html#packages">Health Checkups</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary dark:text-on-tertiary-container dark:hover:text-secondary-fixed transition-colors" href="#">International</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary dark:text-on-tertiary-container dark:hover:text-secondary-fixed transition-colors" href="javascript:void(0)" onclick="openLocationsModal()">Locations</a>
+            <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary" href="news.html">News</a>
+        </div>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <button class="theme-toggle-btn p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Toggle Dark Mode">
+                    <span class="theme-toggle-icon material-symbols-outlined">dark_mode</span>
+                </button>
+            </div>
+            <!-- Dynamic Authentication Buttons -->
+            <div id="auth-buttons-container" class="flex items-center gap-4"></div>
+        </div>
+
+        <!-- Mobile Menu Toggle & Actions -->
+        <div class="flex items-center gap-2 md:hidden">
+            <button class="theme-toggle-btn p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Toggle Dark Mode">
+                <span class="theme-toggle-icon material-symbols-outlined">dark_mode</span>
+            </button>
+            <button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" id="mobile-menu-btn" aria-label="Open Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-stretch justify-end">
+    <div class="w-80 max-w-full bg-white dark:bg-primary p-6 flex flex-col gap-6 shadow-2xl animate-slide-in">
+        <div class="flex justify-between items-center">
+            <span class="font-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">Menu</span>
+            <button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full" id="mobile-menu-close" aria-label="Close Menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-4 text-lg">
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="doctors.html">Doctors</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="specialties.html">Specialties</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="specialties.html#packages">Health Checkups</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="#">International</a>
+            <a class="py-2 border-b border-outline-variant/30 text-on-surface-variant dark:text-on-primary-container font-label-md" href="javascript:void(0)" onclick="openLocationsModal()">Locations</a>
+            <a class="py-2 border-b border-outline-variant/30 text-secondary dark:text-secondary-fixed font-label-md" href="news.html">News</a>
+        </nav>
+        <!-- Dynamic Mobile Authentication Container -->
+        <div class="mt-auto flex flex-col gap-4" id="mobile-auth-container"></div>
+    </div>
+</div>
+
+<main class="pt-28 pb-16 px-margin-desktop max-w-container-max mx-auto">
+    <!-- News Hero Header -->
+    <section class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed mb-2">Hospital News & Articles</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-on-tertiary-container max-w-2xl">Stay updated with the latest clinical milestones, health insights, and community highlights from Laxmi Hospitals.</p>
+            </div>
+            <!-- Live Search bar -->
+            <div class="flex items-center bg-white dark:bg-primary-container px-4 py-2.5 rounded-full border border-outline-variant dark:border-primary-container shadow-sm w-full md:w-80 transition-all focus-within:ring-2 focus-within:ring-secondary focus-within:border-transparent">
+                <span class="material-symbols-outlined text-outline mr-2">search</span>
+                <input id="news-search" class="bg-transparent border-none focus:ring-0 text-body-md w-full dark:text-white" placeholder="Search articles..." type="text"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Category Selector -->
+    <section class="mb-10">
+        <div class="flex flex-wrap gap-3 border-b border-outline-variant/30 pb-4" id="category-filters">
+            <button class="filter-tab active px-5 py-2 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shadow-sm hover:opacity-90 transition-all" data-category="all">All Stories</button>
+            <button class="filter-tab px-5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant dark:bg-primary-container dark:text-inverse-on-surface hover:bg-secondary hover:text-white dark:hover:bg-secondary transition-all" data-category="breakthroughs">Medical Breakthroughs</button>
+            <button class="filter-tab px-5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant dark:bg-primary-container dark:text-inverse-on-surface hover:bg-secondary hover:text-white dark:hover:bg-secondary transition-all" data-category="hospital">Hospital News</button>
+            <button class="filter-tab px-5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant dark:bg-primary-container dark:text-inverse-on-surface hover:bg-secondary hover:text-white dark:hover:bg-secondary transition-all" data-category="wellness">Health & Wellness</button>
+        </div>
+    </section>
+
+    <!-- News Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="news-grid">
+        <!-- Article 1 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between animate-float" style="animation-delay: 0.1s;" data-category="breakthroughs" data-index="0">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Robotic Surgery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4-y8CBrbgll1EznG0f3EElM7iXFRiHcnnwHlY_gvcfCiLLkx-RbOIHJifWzrEzBBRtfzO4LD82nYizYHToVLPH83UirOrroKPq4t0KgZAg7tBF7bq9l5dUO-jXLgmvEFLXT4Po13X9bjPH5eNMkioEU0-WvFK1mFJn4881y6H-TVU9oHEO-RI7cNB13PqZsmbb8pwu8jqTrJ8IP7n4wM709bAjIBtGSXP-jAKFFqLTEo8Jo_DvY9r"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Breakthrough</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> July 10, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">Laxmi Hospitals Performs Landmark Robotic Cardiac Surgery</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">Our cardiac surgical team has successfully performed the state's first robotic-assisted coronary bypass surgery, enabling a recovery time of just 48 hours.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(0)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between animate-float" style="animation-delay: 0.3s;" data-category="hospital" data-index="1">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pediatric ICU" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8IwkZ8lzzjBOGXVs4ehDR-hMarHhQYLyAT-PHFNjetcY75B8WY6dgBJedAWfqLs8FVAYn1QEamAc5Y4ETIlgCgZnHD6axh-kHizMl7leWCbLll_O-Ne0ItexUHB751E5tWKZXiRLYSW1aeh_QchC8jmE3QOqDWHma6NBJ39fwI68cjevb-Dq3P4GdHKq0fnoNwSxLw3rqtN_3VIG-GWSFTCMqueNNh_U825SNxqh8ue7ZaI3jk96Z"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Hospital News</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> June 28, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">New Pediatric Intensive Care Unit Inaugurated</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">A state-of-the-art 25-bed Pediatric ICU has been inaugurated at our Hyderabad campus, featuring the latest neonatal incubators and pediatric ventilators.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(1)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between animate-float" style="animation-delay: 0.5s;" data-category="wellness" data-index="2">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Heart Health" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHpPuommmKhMGuDoqykYUx0jInTw6wD_cFsJE8RAC6mrv3RfqE0iFYQJHl8Ed7tbzzkz2gaTHD2DopZETliuL1m_iUuKtHX5SQltEYDWmAwKKI47ZEl03Us-bTzIDNn8XKV9wGAnJ3xsMaEOioPGLhBBoJKLIx4YDNfYbI1AQwYeWGCLo61sUQ_nEZjgMHyRQz-gH1fNH-PtXvgyufrvkJBONIrsHdT6FCljKMbovkDB_vnbj1oGDU"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Health Tips</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> June 15, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">Understanding Heart Health: Essential Tips for All Ages</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">Read crucial advice from our leading cardiologist Dr. Aniruddh Kumar on maintaining cardiovascular wellness through simple lifestyle and diet changes.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(2)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between" data-category="hospital" data-index="3">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Hospital Award" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE7D0da-1JBHUgkZTFFgx5pWWu0PWrK2BMhUvtq1qL8A0EnqFF8NvGTzKpsqdtqV4gRWiRINpXdRB-L_x5RndeTCLukATTe-uOruLEnZbVsKrNAOgGy4DbA-x1o4iiHsvut7e9aIGHQhWx2Mi2WM0-gxT8owv82Tsl2hKlqjsmOqFKtDvykjypIT8fk9YYh5l1qxzIw2t61xi9nkdmr2KFvqt9mfCfUS2vMX0W6hwFUqSWFkHV2qPS"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Hospital News</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> May 30, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">Laxmi Hospitals Rated Top Multi-Specialty Hospital</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">The National Health Awards 2026 has ranked Laxmi Hospitals as the #1 multi-specialty healthcare provider for patient care quality and technology.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(3)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Article 5 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between" data-category="breakthroughs" data-index="4">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Oncology Immunotherapy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4-y8CBrbgll1EznG0f3EElM7iXFRiHcnnwHlY_gvcfCiLLkx-RbOIHJifWzrEzBBRtfzO4LD82nYizYHToVLPH83UirOrroKPq4t0KgZAg7tBF7bq9l5dUO-jXLgmvEFLXT4Po13X9bjPH5eNMkioEU0-WvFK1mFJn4881y6H-TVU9oHEO-RI7cNB13PqZsmbb8pwu8jqTrJ8IP7n4wM709bAjIBtGSXP-jAKFFqLTEo8Jo_DvY9r"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Breakthrough</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> May 12, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">Innovative Immunotherapy Cancer Treatment Available</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">Laxmi Oncology Center introduces advanced targeted immunotherapy treatments, showing high success rates with fewer side effects.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(4)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Article 6 -->
+        <div class="news-card glass-panel rounded-3xl overflow-hidden group hover:-translate-y-2 transition-all flex flex-col justify-between" data-category="wellness" data-index="5">
+            <div>
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Diabetes Care" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHpPuommmKhMGuDoqykYUx0jInTw6wD_cFsJE8RAC6mrv3RfqE0iFYQJHl8Ed7tbzzkz2gaTHD2DopZETliuL1m_iUuKtHX5SQltEYDWmAwKKI47ZEl03Us-bTzIDNn8XKV9wGAnJ3xsMaEOioPGLhBBoJKLIx4YDNfYbI1AQwYeWGCLo61sUQ_nEZjgMHyRQz-gH1fNH-PtXvgyufrvkJBONIrsHdT6FCljKMbovkDB_vnbj1oGDU"/>
+                    <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-caption font-semibold">Health Tips</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span> April 25, 2026
+                    </span>
+                    <h3 class="font-title-md text-title-md text-primary dark:text-primary-fixed mb-3 font-bold line-clamp-2">A Guide to Managing and Preventing Type 2 Diabetes</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container line-clamp-3">Discover actionable nutrition guidelines and exercise routines compiled by our endocrinology department to combat and prevent diabetes.</p>
+                </div>
+            </div>
+            <div class="p-6 pt-0">
+                <button onclick="openNewsModal(5)" class="text-secondary dark:text-secondary-fixed font-label-md flex items-center gap-2 hover:opacity-80 transition-all">
+                    Read Full Story <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empty search result alert -->
+    <div id="no-results" class="hidden text-center py-20">
+        <span class="material-symbols-outlined text-outline text-6xl mb-4">newspaper</span>
+        <h3 class="font-headline-lg-mobile text-primary dark:text-primary-fixed font-bold mb-2">No Articles Found</h3>
+        <p class="text-on-surface-variant dark:text-on-tertiary-container">Try searching with other keywords or choosing a different category.</p>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+        <div class="col-span-1">
+            <h2 class="font-headline-lg text-headline-lg text-white mb-6">Laxmi Hospitals</h2>
+            <p class="font-body-md text-body-md text-on-tertiary-container mb-6">Serving humanity for over 3 decades with unmatched medical standards and compassionate care across 4 world-class hospitals.</p>
+            <div class="flex gap-4">
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Web">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Share">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#" aria-label="Chat">
+                    <span class="material-symbols-outlined text-sm">chat</span>
+                </a>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <h4 class="font-label-md text-label-md text-white uppercase tracking-wider">Quick Links</h4>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="index.html">Home</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html">Find a Doctor</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="book.html">Book Appointment</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="specialties.html#packages">Health Checkups</a>
+        </div>
+        <div class="flex flex-col gap-4">
+            <h4 class="font-label-md text-label-md text-white uppercase tracking-wider">Departments</h4>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Cardiology">Cardiology</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Oncology">Oncology</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Gastroenterology">Gastroenterology</a>
+            <a class="text-on-tertiary-container hover:text-secondary-fixed transition-colors" href="doctors.html?specialty=Pediatrics">Pediatrics</a>
+        </div>
+        <div class="flex flex-col gap-4">
+            <h4 class="font-label-md text-label-md text-white uppercase tracking-wider">Contact Us</h4>
+            <p class="flex items-center gap-2 text-on-tertiary-container">
+                <span class="material-symbols-outlined text-secondary">location_on</span>
+                Raj Bhavan Road, Somajiguda, Hyderabad
+            </p>
+            <p class="flex items-center gap-2 text-on-tertiary-container">
+                <span class="material-symbols-outlined text-secondary">mail</span>
+                info@laxmihospitals.com
+            </p>
+            <p class="flex items-center gap-2 text-on-tertiary-container">
+                <span class="material-symbols-outlined text-secondary">phone</span>
+                +91 40 4567 4567
+            </p>
+        </div>
+    </div>
+    <div class="border-t border-white/5 py-8 px-margin-desktop max-w-container-max mx-auto text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="font-body-md text-body-md text-on-tertiary-container">© 2024 Laxmi Hospitals. All rights reserved.</p>
+        <div class="flex gap-8">
+            <a class="text-on-tertiary-container text-caption hover:text-secondary-fixed" href="#">Privacy Policy</a>
+            <a class="text-on-tertiary-container text-caption hover:text-secondary-fixed" href="#">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Locations Map Modal -->
+<div id="locations-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="glass-panel w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-primary-container/20 flex flex-col md:flex-row bg-white/95 dark:bg-primary/95 text-on-surface dark:text-inverse-on-surface transform transition-transform duration-300 scale-95 opacity-0" id="locations-modal-content">
+        <!-- Map Iframe Container -->
+        <div class="w-full md:w-3/5 h-64 md:h-[450px] relative">
+            <iframe class="w-full h-full border-none" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8272225608775!2d78.45520937593674!3d17.420077301880497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973a0e10b135%3A0xe5e13d520e5c8!2sSomajiguda%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <!-- Contact / Info details -->
+        <div class="w-full md:w-2/5 p-8 flex flex-col justify-between relative">
+            <button onclick="closeLocationsModal()" class="absolute top-4 right-4 p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Close Modal">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div>
+                <span class="bg-secondary/10 dark:bg-secondary-fixed/20 text-secondary dark:text-secondary-fixed px-3 py-1 rounded-full text-caption font-bold inline-flex items-center gap-1 mb-4">
+                    <span class="material-symbols-outlined text-sm">location_on</span> HEADQUARTERS
+                </span>
+                <h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed mb-4">Laxmi Hospitals</h3>
+                <p class="font-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6 leading-relaxed">
+                    Raj Bhavan Road, Somajiguda, Hyderabad, Telangana 500082
+                </p>
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">phone</span>
+                        <a href="tel:+914045674567" class="hover:text-secondary font-label-md transition-colors">+91 40 4567 4567</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">mail</span>
+                        <a href="mailto:info@laxmihospitals.com" class="hover:text-secondary font-label-md transition-colors">info@laxmihospitals.com</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">schedule</span>
+                        <span class="font-body-md">Open 24/7 (Emergency Services)</span>
+                    </div>
+                </div>
+            </div>
+            <a href="https://maps.google.com/?q=Laxmi+Hospitals+Somajiguda+Hyderabad" target="_blank" class="w-full bg-secondary text-on-secondary py-3 rounded-xl font-label-md text-center block hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">directions</span>
+                Get Directions
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- News Detail Modal -->
+<div id="news-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="glass-panel w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-primary-container/20 bg-white/95 dark:bg-primary/95 text-on-surface dark:text-inverse-on-surface transform transition-transform duration-300 scale-95 opacity-0 flex flex-col max-h-[90vh]" id="news-modal-content">
+        <!-- Close button header -->
+        <div class="flex justify-between items-center p-6 border-b border-outline-variant/20 flex-shrink-0">
+            <span id="modal-article-category" class="bg-secondary/10 dark:bg-secondary-fixed/20 text-secondary dark:text-secondary-fixed px-3 py-1 rounded-full text-caption font-bold">Category</span>
+            <button onclick="closeNewsModal()" class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-primary-container rounded-full transition-all" aria-label="Close Modal">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <!-- Body content (Scrollable) -->
+        <div class="overflow-y-auto p-6 space-y-4">
+            <div class="h-64 rounded-2xl overflow-hidden mb-4">
+                <img id="modal-article-image" class="w-full h-full object-cover" alt="Article image" src=""/>
+            </div>
+            <p id="modal-article-date" class="text-caption text-on-surface-variant dark:text-on-tertiary-container flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">calendar_month</span> Date
+            </p>
+            <h2 id="modal-article-title" class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed font-bold leading-tight">Title</h2>
+            <div id="modal-article-content" class="font-body-md text-on-surface-variant dark:text-on-tertiary-container leading-relaxed space-y-3">
+                Full Content
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Theme Toggle Logic
+    const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
+    const themeToggleIcons = document.querySelectorAll('.theme-toggle-icon');
+
+    function updateThemeToggleUI(isDark) {
+        themeToggleIcons.forEach(icon => {
+            icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+    }
+
+    updateThemeToggleUI(document.documentElement.classList.contains('dark'));
+
+    themeToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleUI(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleUI(true);
+            }
+        });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+
+    if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuDrawer.classList.remove('hidden');
+            mobileMenuDrawer.classList.add('flex');
+        });
+    }
+    if (mobileMenuClose && mobileMenuDrawer) {
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenuDrawer.classList.add('hidden');
+            mobileMenuDrawer.classList.remove('flex');
+        });
+    }
+
+    // Locations Modal Logic
+    const locationsModal = document.getElementById('locations-modal');
+    const locationsModalContent = document.getElementById('locations-modal-content');
+
+    function openLocationsModal() {
+        if (locationsModal && locationsModalContent) {
+            if (mobileMenuDrawer) {
+                mobileMenuDrawer.classList.add('hidden');
+                mobileMenuDrawer.classList.remove('flex');
+            }
+            locationsModal.classList.remove('hidden');
+            locationsModal.classList.add('flex');
+            setTimeout(() => {
+                locationsModalContent.classList.remove('scale-95', 'opacity-0');
+                locationsModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+    }
+
+    function closeLocationsModal() {
+        if (locationsModal && locationsModalContent) {
+            locationsModalContent.classList.remove('scale-100', 'opacity-100');
+            locationsModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                locationsModal.classList.remove('flex');
+                locationsModal.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    if (locationsModal) {
+        locationsModal.addEventListener('click', (e) => {
+            if (e.target === locationsModal) {
+                closeLocationsModal();
+            }
+        });
+    }
+
+    // Articles Database
+    const articles = [
+        {
+            title: "Laxmi Hospitals Performs Landmark Robotic Cardiac Surgery",
+            category: "Medical Breakthroughs",
+            categoryKey: "breakthroughs",
+            date: "July 10, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB4-y8CBrbgll1EznG0f3EElM7iXFRiHcnnwHlY_gvcfCiLLkx-RbOIHJifWzrEzBBRtfzO4LD82nYizYHToVLPH83UirOrroKPq4t0KgZAg7tBF7bq9l5dUO-jXLgmvEFLXT4Po13X9bjPH5eNMkioEU0-WvFK1mFJn4881y6H-TVU9oHEO-RI7cNB13PqZsmbb8pwu8jqTrJ8IP7n4wM709bAjIBtGSXP-jAKFFqLTEo8Jo_DvY9r",
+            content: "Laxmi Hospitals Hyderabad has achieved another milestone in medical history by successfully performing a landmark robotic-assisted coronary bypass surgery. Led by Dr. Aniruddh Kumar and his expert team, the surgery was completed with millimeter precision. Unlike traditional open-heart surgery, this minimally invasive method requires only tiny incisions, significantly reducing bleeding, pain, and the risk of infection. The patient was discharged in just two days and is recovering exceptionally well at home."
+        },
+        {
+            title: "New Pediatric Intensive Care Unit Inaugurated",
+            category: "Hospital News",
+            categoryKey: "hospital",
+            date: "June 28, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8IwkZ8lzzjBOGXVs4ehDR-hMarHhQYLyAT-PHFNjetcY75B8WY6dgBJedAWfqLs8FVAYn1QEamAc5Y4ETIlgCgZnHD6axh-kHizMl7leWCbLll_O-Ne0ItexUHB751E5tWKZXiRLYSW1aeh_QchC8jmE3QOqDWHma6NBJ39fwI68cjevb-Dq3P4GdHKq0fnoNwSxLw3rqtN_3VIG-GWSFTCMqueNNh_U825SNxqh8ue7ZaI3jk96Z",
+            content: "To strengthen our commitment to child healthcare, Laxmi Hospitals has launched a brand-new, ultra-modern Pediatric Intensive Care Unit (PICU). Equipped with advanced life support systems, specialized isolation rooms, and a dedicated team of pediatric intensivists, the unit is designed to handle high-risk neonatal and pediatric emergencies. The facility was officially opened by the Health Minister, who lauded Laxmi Hospitals for its constant efforts in pushing public health infrastructure forward."
+        },
+        {
+            title: "Understanding Heart Health: Essential Tips for All Ages",
+            category: "Health & Wellness",
+            categoryKey: "wellness",
+            date: "June 15, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCHpPuommmKhMGuDoqykYUx0jInTw6wD_cFsJE8RAC6mrv3RfqE0iFYQJHl8Ed7tbzzkz2gaTHD2DopZETliuL1m_iUuKtHX5SQltEYDWmAwKKI47ZEl03Us-bTzIDNn8XKV9wGAnJ3xsMaEOioPGLhBBoJKLIx4YDNfYbI1AQwYeWGCLo61sUQ_nEZjgMHyRQz-gH1fNH-PtXvgyufrvkJBONIrsHdT6FCljKMbovkDB_vnbj1oGDU",
+            content: "Heart disease remains a leading cause of health issues globally, but up to 80% of cardiovascular complications can be prevented. Dr. Aniruddh Kumar recommends focusing on daily physical exercise, reducing sodium intake, managing stress through mindfulness, and scheduling annual health screenings. Small modifications like choosing whole grains, eating fresh greens, and taking 10,000 steps daily can accumulate into long-term cardiac protection."
+        },
+        {
+            title: "Laxmi Hospitals Rated Top Multi-Specialty Hospital in Region",
+            category: "Hospital News",
+            categoryKey: "hospital",
+            date: "May 30, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCE7D0da-1JBHUgkZTFFgx5pWWu0PWrK2BMhUvtq1qL8A0EnqFF8NvGTzKpsqdtqV4gRWiRINpXdRB-L_x5RndeTCLukATTe-uOruLEnZbVsKrNAOgGy4DbA-x1o4iiHsvut7e9aIGHQhWx2Mi2WM0-gxT8owv82Tsl2hKlqjsmOqFKtDvykjypIT8fk9YYh5l1qxzIw2t61xi9nkdmr2KFvqt9mfCfUS2vMX0W6hwFUqSWFkHV2qPS",
+            content: "In the latest National Health Rankings compiled by leading health agencies, Laxmi Hospitals secured the top spot among multi-specialty hospitals. This award acknowledges our high success rates in complex clinical surgeries, our implementation of next-generation medical technology, and our outstanding ratings for patient safety and post-operative care. We thank our diligent staff, nurses, and doctors whose relentless dedication makes this achievement possible."
+        },
+        {
+            title: "Innovative Immunotherapy Cancer Treatment Available",
+            category: "Medical Breakthroughs",
+            categoryKey: "breakthroughs",
+            date: "May 12, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB4-y8CBrbgll1EznG0f3EElM7iXFRiHcnnwHlY_gvcfCiLLkx-RbOIHJifWzrEzBBRtfzO4LD82nYizYHToVLPH83UirOrroKPq4t0KgZAg7tBF7bq9l5dUO-jXLgmvEFLXT4Po13X9bjPH5eNMkioEU0-WvFK1mFJn4881y6H-TVU9oHEO-RI7cNB13PqZsmbb8pwu8jqTrJ8IP7n4wM709bAjIBtGSXP-jAKFFqLTEo8Jo_DvY9r",
+            content: "Laxmi Oncology Center has launched state-of-the-art immunotherapy protocols. Immunotherapy utilizes the patient’s own immune system to fight cancer cells, offering a highly tailored approach with fewer side effects than conventional chemotherapy. Dr. Sarah D'Souza stated that this new treatment has already shown promising results in early clinical phases for lung, breast, and colorectal cancer, providing renewed hope to patients and families."
+        },
+        {
+            title: "A Guide to Managing and Preventing Type 2 Diabetes",
+            category: "Health & Wellness",
+            categoryKey: "wellness",
+            date: "April 25, 2026",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCHpPuommmKhMGuDoqykYUx0jInTw6wD_cFsJE8RAC6mrv3RfqE0iFYQJHl8Ed7tbzzkz2gaTHD2DopZETliuL1m_iUuKtHX5SQltEYDWmAwKKI47ZEl03Us-bTzIDNn8XKV9wGAnJ3xsMaEOioPGLhBBoJKLIx4YDNfYbI1AQwYeWGCLo61sUQ_nEZjgMHyRQz-gH1fNH-PtXvgyufrvkJBONIrsHdT6FCljKMbovkDB_vnbj1oGDU",
+            content: "Type 2 diabetes is widely preventable and controllable. The endocrinology department at Laxmi Hospitals highlights the power of active weight management, low glycemic index foods, and regular strength training. By focusing on fiber-rich diets, monitoring glucose levels periodically, and minimizing processed sugar, individuals can naturally improve insulin sensitivity. We offer personalized counseling and treatment packages to support your diabetes care journey."
+        }
+    ];
+
+    // News Details Modal elements
+    const newsModal = document.getElementById('news-modal');
+    const newsModalContent = document.getElementById('news-modal-content');
+    
+    function openNewsModal(index) {
+        const article = articles[index];
+        if (article && newsModal && newsModalContent) {
+            document.getElementById('modal-article-category').textContent = article.category;
+            document.getElementById('modal-article-image').src = article.image;
+            document.getElementById('modal-article-image').alt = article.title;
+            document.getElementById('modal-article-date').innerHTML = `<span class="material-symbols-outlined text-[16px]">calendar_month</span> ${article.date}`;
+            document.getElementById('modal-article-title').textContent = article.title;
+            document.getElementById('modal-article-content').innerHTML = `<p>${article.content}</p>`;
+            
+            newsModal.classList.remove('hidden');
+            newsModal.classList.add('flex');
+            setTimeout(() => {
+                newsModalContent.classList.remove('scale-95', 'opacity-0');
+                newsModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+    }
+
+    function closeNewsModal() {
+        if (newsModal && newsModalContent) {
+            newsModalContent.classList.remove('scale-100', 'opacity-100');
+            newsModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                newsModal.classList.remove('flex');
+                newsModal.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    if (newsModal) {
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) {
+                closeNewsModal();
+            }
+        });
+    }
+
+    // Interactive Search and Filtering Logic
+    const searchInput = document.getElementById('news-search');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const newsCards = document.querySelectorAll('.news-card');
+    const noResults = document.getElementById('no-results');
+
+    let activeCategory = 'all';
+
+    function filterNews() {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        newsCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            const cardTitle = card.querySelector('h3').textContent.toLowerCase();
+            const cardDesc = card.querySelector('p').textContent.toLowerCase();
+
+            const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
+            const matchesQuery = cardTitle.includes(query) || cardDesc.includes(query);
+
+            if (matchesCategory && matchesQuery) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (visibleCount === 0) {
+            noResults.classList.remove('hidden');
+        } else {
+            noResults.classList.add('hidden');
+        }
+    }
+
+    // Category Tabs click listeners
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            // Remove active classes
+            filterTabs.forEach(t => {
+                t.classList.remove('active', 'bg-secondary', 'text-on-secondary', 'shadow-sm');
+                t.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'dark:bg-primary-container', 'dark:text-inverse-on-surface');
+            });
+
+            // Set active class
+            tab.classList.add('active', 'bg-secondary', 'text-on-secondary', 'shadow-sm');
+            tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'dark:bg-primary-container', 'dark:text-inverse-on-surface');
+
+            activeCategory = tab.getAttribute('data-category');
+            filterNews();
+        });
+    });
+
+    // Search input listener
+    if (searchInput) {
+        searchInput.addEventListener('input', filterNews);
+    }
+</script>
+</body>
+</html>
