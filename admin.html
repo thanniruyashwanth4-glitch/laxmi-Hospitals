@@ -15,6 +15,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
 
     <script id="tailwind-config">
         tailwind.config = {
@@ -119,11 +120,11 @@
             <form id="admin-login-form" class="space-y-5">
                 <div class="flex flex-col gap-1.5">
                     <label class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container">Admin Email</label>
-                    <input type="email" id="admin-email" required class="bg-surface-container-low dark:bg-primary-container/50 border border-outline-variant/30 rounded-xl py-3 px-4 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary dark:text-white" placeholder="admin@laxmihospitals.com" value="admin@laxmihospitals.com"/>
+                    <input type="email" id="admin-email" required class="bg-surface-container-low dark:bg-primary-container/50 border border-outline-variant/30 rounded-xl py-3 px-4 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary dark:text-white" placeholder="Thanniruyashwanth19@gmail.com" value="Thanniruyashwanth19@gmail.com"/>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container">Security Password</label>
-                    <input type="password" id="admin-password" required class="bg-surface-container-low dark:bg-primary-container/50 border border-outline-variant/30 rounded-xl py-3 px-4 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary dark:text-white" placeholder="••••••••" value="admin123"/>
+                    <input type="password" id="admin-password" required class="bg-surface-container-low dark:bg-primary-container/50 border border-outline-variant/30 rounded-xl py-3 px-4 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary dark:text-white" placeholder="••••••••" value="yash2009@"/>
                 </div>
                 <div id="login-error-msg" class="text-error text-caption hidden font-semibold flex items-center gap-1.5 bg-error-container/30 p-3 rounded-xl border border-error/20">
                     <span class="material-symbols-outlined text-sm">error</span>
@@ -136,7 +137,7 @@
 
             <div class="mt-6 text-center">
                 <p class="text-caption text-on-surface-variant/75 dark:text-on-tertiary-container/75">
-                    Demo Access: <span class="font-bold">admin@laxmihospitals.com</span> / <span class="font-bold">admin123</span>
+                    Demo Access: <span class="font-bold">Thanniruyashwanth19@gmail.com</span> / <span class="font-bold">yash2009@</span>
                 </p>
             </div>
         </div>
@@ -196,11 +197,11 @@
             <div class="mt-8 pt-4 border-t border-outline-variant/20 dark:border-primary-container/20">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-full bg-secondary/15 text-secondary dark:text-secondary-fixed flex items-center justify-center font-bold font-label-md">
-                        LA
+                        TY
                     </div>
                     <div class="overflow-hidden">
                         <p class="font-bold text-body-md truncate">Laxmi Administrator</p>
-                        <p class="text-caption text-on-surface-variant dark:text-on-tertiary-container truncate">admin@laxmihospitals.com</p>
+                        <p class="text-caption text-on-surface-variant dark:text-on-tertiary-container truncate">Thanniruyashwanth19@gmail.com</p>
                     </div>
                 </div>
                 <button id="admin-logout-btn" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-label-md text-error hover:bg-error-container/20 transition-all text-left">
@@ -1317,8 +1318,9 @@
             }
         });
 
-        // Load configured Settings on Page Load
-        const currentMode = localStorage.getItem('laxmi_admin_db_mode') || 'mock';
+        // Load configured Settings on Page Load (Auto-detect active Firebase SDK connection)
+        const isFirebaseInitialized = typeof firebase !== 'undefined' && firebase.apps.length > 0;
+        const currentMode = isFirebaseInitialized ? 'firebase' : (localStorage.getItem('laxmi_admin_db_mode') || 'mock');
         selectMode.value = currentMode;
         if (currentMode === 'firebase') {
             keysFields.classList.remove('hidden');
@@ -1371,8 +1373,9 @@
             const password = document.getElementById('admin-password').value;
 
             // Admin Authorization Hook (Matches requirement 11: role validation)
-            const syncMode = localStorage.getItem('laxmi_admin_db_mode');
-            if (syncMode === 'firebase' && typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+            const isFirebaseInitialized = typeof firebase !== 'undefined' && firebase.apps.length > 0;
+            const syncMode = isFirebaseInitialized ? 'firebase' : (localStorage.getItem('laxmi_admin_db_mode') || 'mock');
+            if (syncMode === 'firebase' && isFirebaseInitialized) {
                 // Live Firebase Auth and Firestore Role verification (Conceptual hook)
                 firebase.auth().signInWithEmailAndPassword(email, password)
                     .then((userCredential) => {
@@ -1400,7 +1403,7 @@
                     });
             } else {
                 // Mock Admin Fallback Mode
-                if (email === 'admin@laxmihospitals.com' && password === 'admin123') {
+                if (email === 'Thanniruyashwanth19@gmail.com' && password === 'yash2009@') {
                     sessionStorage.setItem('laxmi_admin_active', 'true');
                     loginContainer.classList.add('hidden');
                     dashboardContainer.classList.remove('hidden');
